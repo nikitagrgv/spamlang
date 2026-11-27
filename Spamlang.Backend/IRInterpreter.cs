@@ -368,24 +368,29 @@ public class IRInterpreter
         {
             case IRBinaryOp.Add:
             {
-                long left = LoadValueInt64(binary.Left);
-                long right = LoadValueInt64(binary.Right);
-                long result = unchecked(left + right);
-                IRInterpreterValue value = IRInterpreterValue.FromInt64Truncated(result, size);
+                ulong left = LoadValueUInt64(binary.Left);
+                ulong right = LoadValueUInt64(binary.Right);
+                ulong result = unchecked(left + right);
+                IRInterpreterValue value = IRInterpreterValue.FromUInt64Truncated(result, size);
                 SetRegister(binary, value);
                 return;
             }
             case IRBinaryOp.Sub:
             {
-                long left = LoadValueInt64(binary.Left);
-                long right = LoadValueInt64(binary.Right);
-                long result = unchecked(left - right);
-                IRInterpreterValue value = IRInterpreterValue.FromInt64Truncated(result, size);
+                ulong left = LoadValueUInt64(binary.Left);
+                ulong right = LoadValueUInt64(binary.Right);
+                ulong result = unchecked(left - right);
+                IRInterpreterValue value = IRInterpreterValue.FromUInt64Truncated(result, size);
                 SetRegister(binary, value);
                 return;
             }
             case IRBinaryOp.Mul:
             {
+                ulong left = LoadValueUInt64(binary.Left);
+                ulong right = LoadValueUInt64(binary.Right);
+                ulong result = unchecked(left - right);
+                IRInterpreterValue value = IRInterpreterValue.FromUInt64Truncated(result, size);
+                SetRegister(binary, value);
                 return;
             }
             case IRBinaryOp.SDiv:
