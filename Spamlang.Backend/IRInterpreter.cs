@@ -536,6 +536,12 @@ public class IRInterpreter
                     result = unchecked(left >> rightInt);
                 }
 
+                bool sign = ((ulong)(1 << (size * 8 - 1)) & left) != 0;
+                if (sign)
+                {
+                    
+                }
+
                 IRInterpreterValue value = IRInterpreterValue.FromUInt64Truncated(result, size);
                 SetRegister(binary, value);
                 return;
