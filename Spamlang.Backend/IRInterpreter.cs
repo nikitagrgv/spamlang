@@ -523,6 +523,21 @@ public class IRInterpreter
             }
             case IRBinaryOp.ArithmeticShiftRight:
             {
+                ulong left = LoadValueUInt64(binary.Left);
+                ulong right = LoadValueUInt64(binary.Right);
+                ulong result;
+                if (right > (ulong)size * 8)
+                {
+                    result = 0;
+                }
+                else
+                {
+                    int rightInt = int.CreateChecked(right);
+                    result = unchecked(left >> rightInt);
+                }
+
+                IRInterpreterValue value = IRInterpreterValue.FromUInt64Truncated(result, size);
+                SetRegister(binary, value);
                 return;
             }
             case IRBinaryOp.FAdd:
