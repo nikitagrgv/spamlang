@@ -527,7 +527,7 @@ public class IRInterpreter
                 ulong left = LoadValueUInt64(binary.Left);
                 ulong right = LoadValueUInt64(binary.Right);
                 ulong result;
-                bool outside = right > (ulong)size * 8;
+                bool outside = right >= (ulong)size * 8;
                 if (outside)
                 {
                     result = 0;
