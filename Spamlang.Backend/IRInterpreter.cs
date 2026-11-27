@@ -523,6 +523,7 @@ public class IRInterpreter
             }
             case IRBinaryOp.ArithmeticShiftRight:
             {
+                // TODO: Shitty
                 ulong left = LoadValueUInt64(binary.Left);
                 ulong right = LoadValueUInt64(binary.Right);
                 ulong result;
