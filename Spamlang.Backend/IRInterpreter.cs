@@ -430,10 +430,30 @@ public class IRInterpreter
             }
             case IRBinaryOp.SRem:
             {
+                long left = LoadValueInt64(binary.Left);
+                long right = LoadValueInt64(binary.Right);
+                if (right == 0)
+                {
+                    throw new IRDivisionByZeroException();
+                }
+
+                long result = unchecked(left % right);
+                IRInterpreterValue value = IRInterpreterValue.FromInt64Truncated(result, size);
+                SetRegister(binary, value);
                 return;
             }
             case IRBinaryOp.URem:
             {
+                ulong left = LoadValueUInt64(binary.Left);
+                ulong right = LoadValueUInt64(binary.Right);
+                if (right == 0)
+                {
+                    throw new IRDivisionByZeroException();
+                }
+
+                ulong result = unchecked(left % right);
+                IRInterpreterValue value = IRInterpreterValue.FromUInt64Truncated(result, size);
+                SetRegister(binary, value);
                 return;
             }
             case IRBinaryOp.And:
