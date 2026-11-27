@@ -526,7 +526,8 @@ public class IRInterpreter
                 ulong left = LoadValueUInt64(binary.Left);
                 ulong right = LoadValueUInt64(binary.Right);
                 ulong result;
-                if (right > (ulong)size * 8)
+                bool outside = right > (ulong)size * 8;
+                if (outside)
                 {
                     result = 0;
                 }
@@ -536,10 +537,21 @@ public class IRInterpreter
                     result = unchecked(left >> rightInt);
                 }
 
-                bool sign = ((ulong)(1 << (size * 8 - 1)) & left) != 0;
+                int signPos = size * 8 - 1;
+                bool sign = ((ulong)(1 << signPos) & left) != 0;
                 if (sign)
                 {
-                    
+                    if (outside)
+                    {
+                        result = (~0UL);
+                    }
+                    else
+                    {
+                        int rightInt = int.CreateChecked(right);
+                        ulong mask = (~0UL) >> (64 - size * 8);
+                        mask = mask >> rightInt << rightInt;
+                        result = result | mask;
+                    }
                 }
 
                 IRInterpreterValue value = IRInterpreterValue.FromUInt64Truncated(result, size);
