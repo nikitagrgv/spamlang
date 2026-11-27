@@ -458,14 +458,29 @@ public class IRInterpreter
             }
             case IRBinaryOp.And:
             {
+                ulong left = LoadValueUInt64(binary.Left);
+                ulong right = LoadValueUInt64(binary.Right);
+                ulong result = unchecked(left & right);
+                IRInterpreterValue value = IRInterpreterValue.FromUInt64Truncated(result, size);
+                SetRegister(binary, value);
                 return;
             }
             case IRBinaryOp.Or:
             {
+                ulong left = LoadValueUInt64(binary.Left);
+                ulong right = LoadValueUInt64(binary.Right);
+                ulong result = unchecked(left | right);
+                IRInterpreterValue value = IRInterpreterValue.FromUInt64Truncated(result, size);
+                SetRegister(binary, value);
                 return;
             }
             case IRBinaryOp.Xor:
             {
+                ulong left = LoadValueUInt64(binary.Left);
+                ulong right = LoadValueUInt64(binary.Right);
+                ulong result = unchecked(left ^ right);
+                IRInterpreterValue value = IRInterpreterValue.FromUInt64Truncated(result, size);
+                SetRegister(binary, value);
                 return;
             }
             case IRBinaryOp.ShiftLeft:
