@@ -539,7 +539,7 @@ public class IRInterpreter
                 }
 
                 int signPos = size * 8 - 1;
-                bool sign = ((ulong)(1 << signPos) & left) != 0;
+                bool sign = (1UL << signPos & left) != 0;
                 if (sign)
                 {
                     if (outside)
