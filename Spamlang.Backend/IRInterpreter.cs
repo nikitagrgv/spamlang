@@ -368,71 +368,81 @@ public class IRInterpreter
         {
             case IRBinaryOp.Add:
             {
-                break;
+                long left = LoadValueInt64(binary.Left);
+                long right = LoadValueInt64(binary.Right);
+                long result = unchecked(left + right);
+                IRInterpreterValue value = IRInterpreterValue.FromInt64Truncated(result, size);
+                SetRegister(binary, value);
+                return;
             }
             case IRBinaryOp.Sub:
             {
-                break;
+                long left = LoadValueInt64(binary.Left);
+                long right = LoadValueInt64(binary.Right);
+                long result = unchecked(left - right);
+                IRInterpreterValue value = IRInterpreterValue.FromInt64Truncated(result, size);
+                SetRegister(binary, value);
+                return;
             }
             case IRBinaryOp.Mul:
             {
-                break;
+                return;
             }
             case IRBinaryOp.SDiv:
             {
-                break;
+                return;
             }
             case IRBinaryOp.UDiv:
             {
-                break;
+                return;
             }
             case IRBinaryOp.SRem:
             {
-                break;
+                return;
             }
             case IRBinaryOp.URem:
             {
-                break;
+                return;
             }
             case IRBinaryOp.And:
             {
-                break;
+                return;
             }
             case IRBinaryOp.Or:
             {
-                break;
+                return;
             }
             case IRBinaryOp.Xor:
             {
-                break;
+                return;
             }
             case IRBinaryOp.ShiftLeft:
             {
-                break;
+                return;
             }
             case IRBinaryOp.LogicalShiftRight:
             {
-                break;
+                return;
             }
             case IRBinaryOp.ArithmeticShiftRight:
             {
-                break;
+                return;
             }
             case IRBinaryOp.FAdd:
             {
-                break;
+                return;
             }
             case IRBinaryOp.FSub:
             {
-                break;
+                return;
             }
             case IRBinaryOp.FMul:
             {
-                break;
+                return;
             }
             case IRBinaryOp.FDiv:
             {
-                break;
+                return;
             }
             default:
                 throw new ArgumentOutOfRangeException();
