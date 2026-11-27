@@ -11,28 +11,35 @@ public class IRInterpreterException : Exception
     }
 }
 
-public class IRInvalidMemoryAddressException : Exception
+public class IRDivisionByZeroException : IRInterpreterException
+{
+    public IRDivisionByZeroException() : base("Division by zero")
+    {
+    }
+}
+
+public class IRInvalidMemoryAddressException : IRInterpreterException
 {
     public IRInvalidMemoryAddressException(ulong addr) : base($"Invalid memory address: 0x{addr:x8}")
     {
     }
 }
 
-public class IRUnalignedAccessException : Exception
+public class IRUnalignedAccessException : IRInterpreterException
 {
     public IRUnalignedAccessException(ulong addr, IRType type) : base($"Type \"{type.Name}\" with alignment {type.Alignment} accessed by unaligned address 0x{addr:x8}")
     {
     }
 }
 
-public class IRInvalidRegisterException : Exception
+public class IRInvalidRegisterException : IRInterpreterException
 {
     public IRInvalidRegisterException(int id) : base($"Invalid register id: {id}")
     {
     }
 }
 
-public class IRInvalidOperandTypeException : Exception
+public class IRInvalidOperandTypeException : IRInterpreterException
 {
     public IRInvalidOperandTypeException(IRValue operand) : base($"Unexpected operand type \"{operand.GetType().Name}\"")
     {
@@ -388,17 +395,37 @@ public class IRInterpreter
             {
                 ulong left = LoadValueUInt64(binary.Left);
                 ulong right = LoadValueUInt64(binary.Right);
-                ulong result = unchecked(left - right);
+                ulong result = unchecked(left * right);
                 IRInterpreterValue value = IRInterpreterValue.FromUInt64Truncated(result, size);
                 SetRegister(binary, value);
                 return;
             }
             case IRBinaryOp.SDiv:
             {
+                long left = LoadValueInt64(binary.Left);
+                long right = LoadValueInt64(binary.Right);
+                if (right == 0)
+                {
+                    throw new IRDivisionByZeroException();
+                }
+
+                long result = unchecked(left / right);
+                IRInterpreterValue value = IRInterpreterValue.FromInt64Truncated(result, size);
+                SetRegister(binary, value);
                 return;
             }
             case IRBinaryOp.UDiv:
             {
+                ulong left = LoadValueUInt64(binary.Left);
+                ulong right = LoadValueUInt64(binary.Right);
+                if (right == 0)
+                {
+                    throw new IRDivisionByZeroException();
+                }
+
+                ulong result = unchecked(left / right);
+                IRInterpreterValue value = IRInterpreterValue.FromUInt64Truncated(result, size);
+                SetRegister(binary, value);
                 return;
             }
             case IRBinaryOp.SRem:
